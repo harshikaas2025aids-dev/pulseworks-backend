@@ -9,6 +9,13 @@ async function startServer() {
   await connectDatabase();
 
   const app = createApp();
+  app.get('/', (req, res) => {
+    res.status(200).json({
+      success: true,
+      message: 'Backend API is running successfully!'
+    });
+  });
+
   const httpServer = http.createServer(app);
   const io = initSocketServer(httpServer);
   app.set('io', io);
